@@ -8,6 +8,7 @@ import { DynamicLayout } from '@/themes/theme'
 import { generateRedirectJson } from '@/lib/utils/redirect'
 import { checkDataFromAlgolia } from '@/lib/plugins/algolia'
 import pLimit from 'p-limit'
+import { compactPreviewRecordMap } from '@/lib/utils/compactPreviewRecordMap'
 
 /**
  * 首页布局
@@ -78,7 +79,10 @@ export async function getStaticProps(req) {
     await Promise.all(
       previewTargets.map(post =>
         previewLimit(async () => {
-          post.blockMap = await getPostBlocks(post.id, 'slug', POST_PREVIEW_LINES)
+          post.blockMap = compactPreviewRecordMap(
+            await getPostBlocks(post.id, 'slug', POST_PREVIEW_LINES),
+            post.id
+          )
         })
       )
     )
