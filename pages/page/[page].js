@@ -2,6 +2,7 @@ import BLOG from '@/blog.config'
 import { siteConfig } from '@/lib/config'
 import { fetchGlobalAllData, getPostBlocks } from '@/lib/db/SiteDataApi'
 import { DynamicLayout } from '@/themes/theme'
+import { compactPreviewRecordMap } from '@/lib/utils/compactPreviewRecordMap'
 
 /**
  * 文章列表分页
@@ -56,7 +57,10 @@ export async function getStaticProps({ params: { page }, locale }) {
       if (post.password && post.password !== '') {
         continue
       }
-      post.blockMap = await getPostBlocks(post.id, 'slug', POST_PREVIEW_LINES)
+      post.blockMap = compactPreviewRecordMap(
+        await getPostBlocks(post.id, 'slug', POST_PREVIEW_LINES),
+        post.id
+      )
     }
   }
 
